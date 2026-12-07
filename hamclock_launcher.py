@@ -20,7 +20,7 @@ class LinkOpeningHtmlWindow(wx.html.HtmlWindow):
 
     def OnLinkClicked(self, link):
         href = link.GetHref()
-        if href.startswith(('http://', 'https://', 'mailto:')):
+        if href.startswith(("http://", "https://", "mailto:")):
             webbrowser.open(href)
         else:
             super().OnLinkClicked(link)
@@ -28,17 +28,17 @@ class LinkOpeningHtmlWindow(wx.html.HtmlWindow):
 
 class HamClockLauncher(wx.Frame):
     # Backend server presets
-    BACKEND_OHB = 'ohb'
-    BACKEND_HAMCLOCK_COM = 'hamclock_com'
-    BACKEND_CUSTOM = 'custom'
+    BACKEND_OHB = "ohb"
+    BACKEND_HAMCLOCK_COM = "hamclock_com"
+    BACKEND_CUSTOM = "custom"
 
     BACKEND_HOSTS = {
-        BACKEND_OHB: 'ohb.hamclock.app:80',
-        BACKEND_HAMCLOCK_COM: 'hamclock.com:80',
+        BACKEND_OHB: "ohb.hamclock.app:80",
+        BACKEND_HAMCLOCK_COM: "hamclock.com:80",
     }
 
     def __init__(self):
-        super().__init__(parent=None, title='HamClock Launcher', size=(800, 650))
+        super().__init__(parent=None, title="HamClock Launcher", size=(800, 650))
 
         self.process = None
         self.output_queue = Queue()
@@ -47,14 +47,14 @@ class HamClockLauncher(wx.Frame):
 
         # Available hamclock binaries
         self.binaries = [
-            'hamclock-web-800x480',
-            'hamclock-web-1600x960',
-            'hamclock-web-2400x1440',
-            'hamclock-web-3200x1920'
+            "hamclock-web-800x480",
+            "hamclock-web-1600x960",
+            "hamclock-web-2400x1440",
+            "hamclock-web-3200x1920",
         ]
 
         # Persistent config
-        self.config = wx.Config('HamClockLauncher')
+        self.config = wx.Config("HamClockLauncher")
 
         self.create_menu_bar()
         self.init_ui()
@@ -80,38 +80,47 @@ class HamClockLauncher(wx.Frame):
         # Edit menu
         edit_menu = wx.Menu()
 
-        copy_item = edit_menu.Append(wx.ID_COPY, '&Copy\tCtrl+C', 'Copy selected text')
+        copy_item = edit_menu.Append(wx.ID_COPY, "&Copy\tCtrl+C", "Copy selected text")
         self.Bind(wx.EVT_MENU, self.on_copy, copy_item)
 
-        select_all_item = edit_menu.Append(wx.ID_SELECTALL, 'Select &All\tCtrl+A', 'Select all text')
+        select_all_item = edit_menu.Append(
+            wx.ID_SELECTALL, "Select &All\tCtrl+A", "Select all text"
+        )
         self.Bind(wx.EVT_MENU, self.on_select_all, select_all_item)
 
-        menu_bar.Append(edit_menu, '&Edit')
+        menu_bar.Append(edit_menu, "&Edit")
 
         # Tools menu
         tools_menu = wx.Menu()
 
-        self.clear_cache_item = tools_menu.Append(wx.ID_ANY, 'Clear HamClock &Cache',
-                                                   'Delete cached map, TLE, and other data files (preserves settings)')
+        self.clear_cache_item = tools_menu.Append(
+            wx.ID_ANY,
+            "Clear HamClock &Cache",
+            "Delete cached map, TLE, and other data files (preserves settings)",
+        )
         self.Bind(wx.EVT_MENU, self.on_clear_cache, self.clear_cache_item)
 
-        menu_bar.Append(tools_menu, '&Tools')
+        menu_bar.Append(tools_menu, "&Tools")
 
         # Help menu
         help_menu = wx.Menu()
 
-        user_guide_item = help_menu.Append(wx.ID_ANY, 'HamClock &User Guide', 'Open HamClock User Guide PDF')
+        user_guide_item = help_menu.Append(
+            wx.ID_ANY, "HamClock &User Guide", "Open HamClock User Guide PDF"
+        )
         self.Bind(wx.EVT_MENU, self.on_user_guide, user_guide_item)
 
-        release_notes_item = help_menu.Append(wx.ID_ANY, '&Release Notes', 'View release notes and version history')
+        release_notes_item = help_menu.Append(
+            wx.ID_ANY, "&Release Notes", "View release notes and version history"
+        )
         self.Bind(wx.EVT_MENU, self.on_release_notes, release_notes_item)
 
         help_menu.AppendSeparator()
 
-        about_item = help_menu.Append(wx.ID_ABOUT, '&About', 'About HamClock Launcher')
+        about_item = help_menu.Append(wx.ID_ABOUT, "&About", "About HamClock Launcher")
         self.Bind(wx.EVT_MENU, self.on_about, about_item)
 
-        menu_bar.Append(help_menu, '&Help')
+        menu_bar.Append(help_menu, "&Help")
 
         self.SetMenuBar(menu_bar)
 
@@ -128,8 +137,11 @@ class HamClockLauncher(wx.Frame):
 
         self.radio_buttons = []
         for i, binary in enumerate(self.binaries):
-            rb = wx.RadioButton(selection_box.GetStaticBox(), label=binary,
-                                style=wx.RB_GROUP if i == 0 else 0)
+            rb = wx.RadioButton(
+                selection_box.GetStaticBox(),
+                label=binary,
+                style=wx.RB_GROUP if i == 0 else 0,
+            )
             rb.SetValue(False)  # Start with no selection
             rb.Bind(wx.EVT_RADIOBUTTON, self.on_radio_selected)
             self.radio_buttons.append(rb)
@@ -144,8 +156,11 @@ class HamClockLauncher(wx.Frame):
 
         # Row 1: Open HamClock Backend (default)
         row1_sizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.rb_ohb = wx.RadioButton(backend_parent, label='Open HamClock Backend (ohb.hamclock.app:80)',
-                                     style=wx.RB_GROUP)
+        self.rb_ohb = wx.RadioButton(
+            backend_parent,
+            label="Open HamClock Backend (ohb.hamclock.app:80)",
+            style=wx.RB_GROUP,
+        )
         self.rb_ohb.SetValue(True)
         self.rb_ohb.Bind(wx.EVT_RADIOBUTTON, self.on_server_selected)
         row1_sizer.Add(self.rb_ohb, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
@@ -153,7 +168,9 @@ class HamClockLauncher(wx.Frame):
 
         # Row 2: hamclock.com
         row2_sizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.rb_hamclock_com = wx.RadioButton(backend_parent, label='hamclock.com (hamclock.com:80)')
+        self.rb_hamclock_com = wx.RadioButton(
+            backend_parent, label="hamclock.com (hamclock.com:80)"
+        )
         self.rb_hamclock_com.SetValue(False)
         self.rb_hamclock_com.Bind(wx.EVT_RADIOBUTTON, self.on_server_selected)
         row2_sizer.Add(self.rb_hamclock_com, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
@@ -162,16 +179,18 @@ class HamClockLauncher(wx.Frame):
         # Row 3: Custom Open HamClock Backend radio button + host:port label + input
         row3_sizer = wx.BoxSizer(wx.HORIZONTAL)
 
-        self.rb_custom = wx.RadioButton(backend_parent, label='Custom Open HamClock Backend')
+        self.rb_custom = wx.RadioButton(
+            backend_parent, label="Custom Open HamClock Backend"
+        )
         self.rb_custom.SetValue(False)
         self.rb_custom.Bind(wx.EVT_RADIOBUTTON, self.on_server_selected)
         row3_sizer.Add(self.rb_custom, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.host_label = wx.StaticText(backend_parent, label='Host:Port:')
+        self.host_label = wx.StaticText(backend_parent, label="Host:Port:")
         row3_sizer.Add(self.host_label, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        self.host_input = wx.TextCtrl(backend_parent, value='', size=(220, -1))
-        self.host_input.SetHint('e.g. anopenhamclockserver.com:80')
+        self.host_input = wx.TextCtrl(backend_parent, value="", size=(220, -1))
+        self.host_input.SetHint("e.g. anopenhamclockserver.com:80")
         row3_sizer.Add(self.host_input, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
         backend_box.Add(row3_sizer, 0, wx.ALL | wx.EXPAND, 2)
@@ -185,36 +204,40 @@ class HamClockLauncher(wx.Frame):
         # Control buttons
         button_sizer = wx.BoxSizer(wx.HORIZONTAL)
 
-        self.start_btn = wx.Button(panel, label='Start HamClock')
+        self.start_btn = wx.Button(panel, label="Start HamClock")
         self.start_btn.Bind(wx.EVT_BUTTON, self.on_start)
         self.start_btn.Enable(False)  # Disabled until version is selected
         button_sizer.Add(self.start_btn, 0, wx.ALL, 5)
 
-        self.stop_btn = wx.Button(panel, label='Stop HamClock')
+        self.stop_btn = wx.Button(panel, label="Stop HamClock")
         self.stop_btn.Bind(wx.EVT_BUTTON, self.on_stop)
         self.stop_btn.Enable(False)
         button_sizer.Add(self.stop_btn, 0, wx.ALL, 5)
 
-        self.browser_btn = wx.Button(panel, label='Open in Browser')
+        self.browser_btn = wx.Button(panel, label="Open in Browser")
         self.browser_btn.Bind(wx.EVT_BUTTON, self.on_open_browser)
         button_sizer.Add(self.browser_btn, 0, wx.ALL, 5)
 
-        self.clear_btn = wx.Button(panel, label='Clear Output')
+        self.clear_btn = wx.Button(panel, label="Clear Output")
         self.clear_btn.Bind(wx.EVT_BUTTON, self.on_clear)
         button_sizer.Add(self.clear_btn, 0, wx.ALL, 5)
 
         main_sizer.Add(button_sizer, 0, wx.ALL | wx.CENTER, 5)
 
         # Status text
-        self.status_text = wx.StaticText(panel, label='Status: Ready')
+        self.status_text = wx.StaticText(panel, label="Status: Ready")
         main_sizer.Add(self.status_text, 0, wx.ALL | wx.EXPAND, 10)
 
         # Output display
         output_box = wx.StaticBoxSizer(wx.VERTICAL, panel, "HamClock Output")
 
-        self.output_ctrl = wx.TextCtrl(output_box.GetStaticBox(),
-                                       style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_WORDWRAP)
-        font = wx.Font(10, wx.FONTFAMILY_TELETYPE, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL)
+        self.output_ctrl = wx.TextCtrl(
+            output_box.GetStaticBox(),
+            style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_WORDWRAP,
+        )
+        font = wx.Font(
+            10, wx.FONTFAMILY_TELETYPE, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL
+        )
         self.output_ctrl.SetFont(font)
 
         output_box.Add(self.output_ctrl, 1, wx.ALL | wx.EXPAND, 5)
@@ -245,53 +268,56 @@ class HamClockLauncher(wx.Frame):
         Runs exactly once, gated by the 'migrated_v13' flag. The old
         'use_openhamclock' key is left in place for safety.
         """
-        if self.config.ReadBool('migrated_v13', defaultVal=False):
+        if self.config.ReadBool("migrated_v13", defaultVal=False):
             return
 
         # If there's no prior config at all, just mark migration done
         # and let defaults apply via load_config.
-        has_old_flag = self.config.HasEntry('use_openhamclock')
-        has_host = self.config.HasEntry('openhamclock_host_port')
+        has_old_flag = self.config.HasEntry("use_openhamclock")
+        has_host = self.config.HasEntry("openhamclock_host_port")
 
         if not has_old_flag and not has_host:
-            self.config.WriteBool('migrated_v13', True)
+            self.config.WriteBool("migrated_v13", True)
             self.config.Flush()
             return
 
-        old_use_ohc = self.config.ReadBool('use_openhamclock', defaultVal=False)
-        old_host_port = self.config.Read('openhamclock_host_port', defaultVal='').strip()
+        old_use_ohc = self.config.ReadBool("use_openhamclock", defaultVal=False)
+        old_host_port = self.config.Read(
+            "openhamclock_host_port", defaultVal=""
+        ).strip()
 
         if not old_use_ohc:
             # Legacy Clear Sky Institute user → new default (OHB).
             # Leave openhamclock_host_port untouched.
-            self.config.Write('backend_choice', self.BACKEND_OHB)
+            self.config.Write("backend_choice", self.BACKEND_OHB)
         else:
             # User was on an OpenHamClock host:port. Map presets to their
             # new radio buttons and clear the custom field for those;
             # anything else becomes 'custom' with the host:port preserved.
             if old_host_port == self.BACKEND_HOSTS[self.BACKEND_OHB]:
-                self.config.Write('backend_choice', self.BACKEND_OHB)
-                self.config.Write('openhamclock_host_port', '')
+                self.config.Write("backend_choice", self.BACKEND_OHB)
+                self.config.Write("openhamclock_host_port", "")
             elif old_host_port == self.BACKEND_HOSTS[self.BACKEND_HAMCLOCK_COM]:
-                self.config.Write('backend_choice', self.BACKEND_HAMCLOCK_COM)
-                self.config.Write('openhamclock_host_port', '')
+                self.config.Write("backend_choice", self.BACKEND_HAMCLOCK_COM)
+                self.config.Write("openhamclock_host_port", "")
             else:
-                self.config.Write('backend_choice', self.BACKEND_CUSTOM)
+                self.config.Write("backend_choice", self.BACKEND_CUSTOM)
                 # Keep openhamclock_host_port as-is
 
-        self.config.WriteBool('migrated_v13', True)
+        self.config.WriteBool("migrated_v13", True)
         self.config.Flush()
 
     def load_config(self):
         """Load saved server settings from wx.Config"""
-        backend_choice = self.config.Read('backend_choice',
-                                          defaultVal=self.BACKEND_OHB)
-        host_port = self.config.Read('openhamclock_host_port', defaultVal='')
+        backend_choice = self.config.Read("backend_choice", defaultVal=self.BACKEND_OHB)
+        host_port = self.config.Read("openhamclock_host_port", defaultVal="")
 
         # Guard against an unknown value in the stored config
-        if backend_choice not in (self.BACKEND_OHB,
-                                  self.BACKEND_HAMCLOCK_COM,
-                                  self.BACKEND_CUSTOM):
+        if backend_choice not in (
+            self.BACKEND_OHB,
+            self.BACKEND_HAMCLOCK_COM,
+            self.BACKEND_CUSTOM,
+        ):
             backend_choice = self.BACKEND_OHB
 
         self.rb_ohb.SetValue(backend_choice == self.BACKEND_OHB)
@@ -302,14 +328,14 @@ class HamClockLauncher(wx.Frame):
             self.host_input.SetValue(host_port)
 
         # Sync enabled state to loaded values
-        is_custom = (backend_choice == self.BACKEND_CUSTOM)
+        is_custom = backend_choice == self.BACKEND_CUSTOM
         self.host_label.Enable(is_custom)
         self.host_input.Enable(is_custom)
 
     def save_config(self):
         """Save current server settings to wx.Config"""
-        self.config.Write('backend_choice', self.get_backend_choice())
-        self.config.Write('openhamclock_host_port', self.host_input.GetValue().strip())
+        self.config.Write("backend_choice", self.get_backend_choice())
+        self.config.Write("openhamclock_host_port", self.host_input.GetValue().strip())
         self.config.Flush()
 
     def get_backend_choice(self):
@@ -332,32 +358,38 @@ class HamClockLauncher(wx.Frame):
 
     def on_clear_cache(self, event):
         """Delete all cached files in ~/.hamclock except the eeprom settings file"""
-        hamclock_dir = Path.home() / '.hamclock'
+        hamclock_dir = Path.home() / ".hamclock"
 
         if not hamclock_dir.is_dir():
-            wx.MessageBox('No HamClock cache directory found.\n\n'
-                          f'Expected: {hamclock_dir}',
-                          'Nothing to Clear', wx.OK | wx.ICON_INFORMATION)
+            wx.MessageBox(
+                f"No HamClock cache directory found.\n\nExpected: {hamclock_dir}",
+                "Nothing to Clear",
+                wx.OK | wx.ICON_INFORMATION,
+            )
             return
 
         # Collect files to delete (everything except 'eeprom')
-        files_to_delete = [f for f in hamclock_dir.iterdir()
-                           if f.is_file() and f.name != 'eeprom']
+        files_to_delete = [
+            f for f in hamclock_dir.iterdir() if f.is_file() and f.name != "eeprom"
+        ]
 
         if not files_to_delete:
-            wx.MessageBox('Cache is already empty (only the eeprom settings file remains).',
-                          'Nothing to Clear', wx.OK | wx.ICON_INFORMATION)
+            wx.MessageBox(
+                "Cache is already empty (only the eeprom settings file remains).",
+                "Nothing to Clear",
+                wx.OK | wx.ICON_INFORMATION,
+            )
             return
 
         # Confirm with the user
         response = wx.MessageBox(
-            f'This will delete {len(files_to_delete)} cached file(s) from:\n'
-            f'{hamclock_dir}\n\n'
-            'Your HamClock settings (eeprom) will be preserved.\n\n'
-            'HamClock will re-download these files on its next start.\n\n'
-            'Continue?',
-            'Clear HamClock Cache',
-            wx.YES_NO | wx.ICON_QUESTION
+            f"This will delete {len(files_to_delete)} cached file(s) from:\n"
+            f"{hamclock_dir}\n\n"
+            "Your HamClock settings (eeprom) will be preserved.\n\n"
+            "HamClock will re-download these files on its next start.\n\n"
+            "Continue?",
+            "Clear HamClock Cache",
+            wx.YES_NO | wx.ICON_QUESTION,
         )
 
         if response != wx.YES:
@@ -370,19 +402,26 @@ class HamClockLauncher(wx.Frame):
                 f.unlink()
                 deleted += 1
             except OSError as e:
-                errors.append(f'{f.name}: {e}')
+                errors.append(f"{f.name}: {e}")
 
         # Report results
         if errors:
             wx.MessageBox(
-                f'Deleted {deleted} file(s).\n\n'
-                f'Failed to delete {len(errors)} file(s):\n' + '\n'.join(errors),
-                'Cache Partially Cleared', wx.OK | wx.ICON_WARNING)
+                f"Deleted {deleted} file(s).\n\n"
+                f"Failed to delete {len(errors)} file(s):\n" + "\n".join(errors),
+                "Cache Partially Cleared",
+                wx.OK | wx.ICON_WARNING,
+            )
         else:
-            wx.MessageBox(f'Successfully deleted {deleted} cached file(s).',
-                          'Cache Cleared', wx.OK | wx.ICON_INFORMATION)
+            wx.MessageBox(
+                f"Successfully deleted {deleted} cached file(s).",
+                "Cache Cleared",
+                wx.OK | wx.ICON_INFORMATION,
+            )
 
-        self.append_output(f'\n=== Cleared HamClock cache: {deleted} file(s) deleted ===\n')
+        self.append_output(
+            f"\n=== Cleared HamClock cache: {deleted} file(s) deleted ===\n"
+        )
 
     def get_selected_binary(self):
         """Get the selected binary name"""
@@ -400,12 +439,18 @@ class HamClockLauncher(wx.Frame):
     def on_start(self, event):
         """Start the hamclock process"""
         if self.process and self.process.poll() is None:
-            wx.MessageBox('HamClock is already running!', 'Warning', wx.OK | wx.ICON_WARNING)
+            wx.MessageBox(
+                "HamClock is already running!", "Warning", wx.OK | wx.ICON_WARNING
+            )
             return
 
         binary_name = self.get_selected_binary()
         if binary_name is None:
-            wx.MessageBox('Please select a HamClock version first!', 'Warning', wx.OK | wx.ICON_WARNING)
+            wx.MessageBox(
+                "Please select a HamClock version first!",
+                "Warning",
+                wx.OK | wx.ICON_WARNING,
+            )
             return
 
         # Resolve backend host:port from the selected radio button.
@@ -414,39 +459,50 @@ class HamClockLauncher(wx.Frame):
         if backend_choice == self.BACKEND_CUSTOM:
             host_port = self.host_input.GetValue().strip()
             if not host_port:
-                wx.MessageBox('Please enter a Host:Port for the Custom Open HamClock Backend.\n\n'
-                              'Example: anopenhamclockserver.com:80',
-                              'Missing Host:Port', wx.OK | wx.ICON_WARNING)
+                wx.MessageBox(
+                    "Please enter a Host:Port for the Custom Open HamClock Backend.\n\n"
+                    "Example: anopenhamclockserver.com:80",
+                    "Missing Host:Port",
+                    wx.OK | wx.ICON_WARNING,
+                )
                 self.host_input.SetFocus()
                 return
-            if ':' not in host_port:
-                wx.MessageBox('Host:Port must be in the format host:port\n\n'
-                              'Example: anopenhamclockserver.com:80',
-                              'Invalid Host:Port', wx.OK | wx.ICON_WARNING)
+            if ":" not in host_port:
+                wx.MessageBox(
+                    "Host:Port must be in the format host:port\n\n"
+                    "Example: anopenhamclockserver.com:80",
+                    "Invalid Host:Port",
+                    wx.OK | wx.ICON_WARNING,
+                )
                 self.host_input.SetFocus()
                 return
             backend_host_port = host_port
         else:
             backend_host_port = self.BACKEND_HOSTS[backend_choice]
 
-        binary_path = os.path.join('hamclock_bin', binary_name)
+        binary_path = os.path.join("hamclock_bin", binary_name)
 
         # Check if binary exists
         if not os.path.exists(binary_path):
             wx.MessageBox(
-                f'Binary not found: {binary_path}\n\nPlease ensure the hamclock_bin directory exists with the binaries.',
-                'Error', wx.OK | wx.ICON_ERROR)
+                f"Binary not found: {binary_path}\n\nPlease ensure the hamclock_bin directory exists with the binaries.",
+                "Error",
+                wx.OK | wx.ICON_ERROR,
+            )
             return
 
         # Check if binary is executable
         if not os.access(binary_path, os.X_OK):
-            wx.MessageBox(f'Binary is not executable: {binary_path}\n\nYou may need to run: chmod +x {binary_path}',
-                          'Error', wx.OK | wx.ICON_ERROR)
+            wx.MessageBox(
+                f"Binary is not executable: {binary_path}\n\nYou may need to run: chmod +x {binary_path}",
+                "Error",
+                wx.OK | wx.ICON_ERROR,
+            )
             return
 
         try:
             # Build command: always pass -o and -b host:port
-            cmd = [binary_path, '-o', '-b', backend_host_port]
+            cmd = [binary_path, "-o", "-b", backend_host_port]
 
             # Save config now that we have a valid, confirmed start
             self.save_config()
@@ -457,7 +513,7 @@ class HamClockLauncher(wx.Frame):
                 stderr=subprocess.STDOUT,
                 bufsize=1,
                 universal_newlines=True,
-                cwd=os.getcwd()
+                cwd=os.getcwd(),
             )
 
             # Disable backend controls while running
@@ -473,19 +529,23 @@ class HamClockLauncher(wx.Frame):
             self.clear_cache_item.Enable(False)
 
             if backend_choice == self.BACKEND_OHB:
-                server_label = 'Open HamClock Backend'
+                server_label = "Open HamClock Backend"
             elif backend_choice == self.BACKEND_HAMCLOCK_COM:
-                server_label = 'hamclock.com'
+                server_label = "hamclock.com"
             else:
-                server_label = f'Custom ({backend_host_port})'
-            self.status_text.SetLabel(f'Status: Running {binary_name} [{server_label}]')
+                server_label = f"Custom ({backend_host_port})"
+            self.status_text.SetLabel(f"Status: Running {binary_name} [{server_label}]")
 
-            cmd_display = ' '.join(cmd)
-            self.append_output(f'=== Started {binary_name} (PID {self.process.pid}) ===\n')
-            self.append_output(f'=== Command: {cmd_display} ===\n')
+            cmd_display = " ".join(cmd)
+            self.append_output(
+                f"=== Started {binary_name} (PID {self.process.pid}) ===\n"
+            )
+            self.append_output(f"=== Command: {cmd_display} ===\n")
 
         except Exception as e:
-            wx.MessageBox(f'Error starting HamClock: {str(e)}', 'Error', wx.OK | wx.ICON_ERROR)
+            wx.MessageBox(
+                f"Error starting HamClock: {str(e)}", "Error", wx.OK | wx.ICON_ERROR
+            )
 
     def on_stop(self, event):
         """Stop the hamclock process"""
@@ -497,8 +557,8 @@ class HamClockLauncher(wx.Frame):
                 self.process.kill()
                 self.process.wait()
 
-            self.append_output('\n=== HamClock stopped ===\n')
-            self.status_text.SetLabel('Status: Stopped')
+            self.append_output("\n=== HamClock stopped ===\n")
+            self.status_text.SetLabel("Status: Stopped")
             self.start_btn.Enable(True)
             self.stop_btn.Enable(False)
             self.set_backend_controls_enabled(True)
@@ -513,9 +573,11 @@ class HamClockLauncher(wx.Frame):
         url = "http://localhost:8081/live.html"
         try:
             webbrowser.open(url)
-            self.append_output(f'\n=== Opened browser to {url} ===\n')
+            self.append_output(f"\n=== Opened browser to {url} ===\n")
         except Exception as e:
-            wx.MessageBox(f'Error opening browser: {str(e)}', 'Error', wx.OK | wx.ICON_ERROR)
+            wx.MessageBox(
+                f"Error opening browser: {str(e)}", "Error", wx.OK | wx.ICON_ERROR
+            )
 
     def on_copy(self, event):
         """Copy selected text to clipboard"""
@@ -528,44 +590,62 @@ class HamClockLauncher(wx.Frame):
     def on_user_guide(self, event):
         """Open the bundled HamClockUserGuide.pdf in the user's default PDF viewer"""
         # Look for the user guide next to the executable, then next to the script
-        pdf_name = 'HamClockUserGuide.pdf'
+        pdf_name = "HamClockUserGuide.pdf"
         pdf_path = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), pdf_name)
         if not os.path.exists(pdf_path):
-            pdf_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), pdf_name)
+            pdf_path = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)), pdf_name
+            )
 
         if not os.path.exists(pdf_path):
-            wx.MessageBox(f'{pdf_name} not found.', 'Not Found', wx.OK | wx.ICON_INFORMATION)
+            wx.MessageBox(
+                f"{pdf_name} not found.", "Not Found", wx.OK | wx.ICON_INFORMATION
+            )
             return
 
         try:
             # Use macOS `open` so the user's default PDF viewer handles it
-            subprocess.run(['open', pdf_path], check=True)
+            subprocess.run(["open", pdf_path], check=True)
         except Exception as e:
-            wx.MessageBox(f'Error opening user guide: {str(e)}', 'Error', wx.OK | wx.ICON_ERROR)
+            wx.MessageBox(
+                f"Error opening user guide: {str(e)}", "Error", wx.OK | wx.ICON_ERROR
+            )
 
     def on_release_notes(self, event):
         """Open release_notes.html in the user's default browser"""
         # Look for release_notes.html next to the executable, then next to the script
-        rn_path = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'release_notes.html')
+        rn_path = os.path.join(
+            os.path.dirname(os.path.abspath(sys.argv[0])), "release_notes.html"
+        )
         if not os.path.exists(rn_path):
-            rn_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'release_notes.html')
+            rn_path = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)), "release_notes.html"
+            )
 
         if os.path.exists(rn_path):
             try:
-                webbrowser.open('file://'+rn_path)
+                webbrowser.open("file://" + rn_path)
             except Exception as e:
-                wx.MessageBox(f'Could not open release notes: {str(e)}', 'Error', wx.OK | wx.ICON_ERROR)
+                wx.MessageBox(
+                    f"Could not open release notes: {str(e)}",
+                    "Error",
+                    wx.OK | wx.ICON_ERROR,
+                )
         else:
-            wx.MessageBox('release_notes.html not found.', 'Not Found', wx.OK | wx.ICON_INFORMATION)
+            wx.MessageBox(
+                "release_notes.html not found.",
+                "Not Found",
+                wx.OK | wx.ICON_INFORMATION,
+            )
 
     def on_about(self, event):
         """Display About dialog"""
         # Read HamClock LICENSE file if it exists
         hamclock_license = ""
-        license_path = os.path.join('hamclock_bin', 'LICENSE')
+        license_path = os.path.join("hamclock_bin", "LICENSE")
         if os.path.exists(license_path):
             try:
-                with open(license_path, 'r') as f:
+                with open(license_path, "r") as f:
                     hamclock_license = f.read()
             except Exception as e:
                 hamclock_license = f"[Could not read LICENSE file: {str(e)}]"
@@ -575,7 +655,7 @@ class HamClockLauncher(wx.Frame):
         # Launcher MIT License
         launcher_license = """MIT License
 
-Copyright (c) 2025-2026 Hubert Hickman
+Copyright (c) 2025-2027 Hubert Hickman
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -600,7 +680,7 @@ SOFTWARE."""
         <html>
         <body>
         <h2>HamClock Launcher</h2>
-        <p><b>Version:</b> 4.33 </p>
+        <p><b>Version:</b> 4.34 </p>
         <p><b>Developer:</b> Hubert Hickman<br>
         <b>Email:</b> hubert.kf0vwd@yahoo.com</p>
 
@@ -648,18 +728,20 @@ SOFTWARE."""
     def read_output(self):
         """Read output from the process (runs in separate thread)"""
         try:
-            for line in iter(self.process.stdout.readline, ''):
+            for line in iter(self.process.stdout.readline, ""):
                 if line:
                     self.output_queue.put(line)
         except Exception as e:
-            self.output_queue.put(f'[Error reading output: {str(e)}]\n')
+            self.output_queue.put(f"[Error reading output: {str(e)}]\n")
         finally:
             # Process has ended
             if self.process:
                 self.process.stdout.close()
                 returncode = self.process.wait()
-                self.output_queue.put(f'\n=== Process exited with code {returncode} ===\n')
-                self.output_queue.put('PROCESS_ENDED')
+                self.output_queue.put(
+                    f"\n=== Process exited with code {returncode} ===\n"
+                )
+                self.output_queue.put("PROCESS_ENDED")
 
     def on_timer(self, event):
         """Check for new output and update the display"""
@@ -667,7 +749,7 @@ SOFTWARE."""
         while True:
             try:
                 line = self.output_queue.get_nowait()
-                if line == 'PROCESS_ENDED':
+                if line == "PROCESS_ENDED":
                     wx.CallAfter(self.on_process_ended)
                     break
                 else:
@@ -682,7 +764,7 @@ SOFTWARE."""
 
     def on_process_ended(self):
         """Handle process ending naturally"""
-        self.status_text.SetLabel('Status: Process ended')
+        self.status_text.SetLabel("Status: Process ended")
         self.start_btn.Enable(True)
         self.stop_btn.Enable(False)
         self.set_backend_controls_enabled(True)
@@ -717,9 +799,9 @@ SOFTWARE."""
         # Terminate the process if running
         if self.process and self.process.poll() is None:
             response = wx.MessageBox(
-                'HamClock is still running. Do you want to stop it and exit?',
-                'Confirm Exit',
-                wx.YES_NO | wx.ICON_QUESTION
+                "HamClock is still running. Do you want to stop it and exit?",
+                "Confirm Exit",
+                wx.YES_NO | wx.ICON_QUESTION,
             )
             if response == wx.YES:
                 self.process.terminate()
@@ -747,5 +829,5 @@ class HamClockApp(wx.App):
         return True
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
