@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -79,7 +80,7 @@
             border-radius: 8px;
             padding: 1.75rem 2rem;
             margin-bottom: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
             border-left: 5px solid #667eea;
         }
 
@@ -182,6 +183,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="header">
@@ -196,8 +198,67 @@
 
     <div class="container">
 
-        <!-- v4.33 -->
+        <!-- v4.34 -->
         <div class="release latest">
+            <div class="release-header">
+                <h2>Version 4.34</h2>
+                <span class="release-date">December 2026</span>
+                <span class="badge badge-hamclock">HamClock 4.34</span>
+            </div>
+
+            <p>This release bundles HamClock <strong>4.34</strong>, which brings new features and
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.34.0" target="_blank">Open HamClock
+                    4.34.0 release</a>.
+                No changes have been made to the launcher itself; this update exists to bundle
+                the new client. As in 4.32 and 4.33, the bundled binaries are built with
+                HamClock&rsquo;s updater and the Reboot/Shutdown computer options turned off.
+            </p>
+
+            <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.34</h3>
+            <ul>
+                <li><strong>New Next Up pane</strong></li>
+                <li><strong>ADIF upload from the web</strong> &mdash; ADIF log files can now be
+                    uploaded to HamClock over its web interface (port 8080)</li>
+                <li><strong>Spot improvements</strong> &mdash; mode-on-tune, and newly heard parks are
+                    flagged</li>
+                <li><strong>POTA in the DX Cluster</strong> &mdash; POTA spots are now marked in the DX
+                    Cluster, and On The Air spots outside the selected bands are kept</li>
+                <li><strong>More DX Cluster markers</strong> for award and contest programs, including
+                    SOTA, WWFF, TOTA, WWTOTA, RDA and DME</li>
+                <li><strong>WCY space weather</strong> reports from the DX Cluster are now shown on its
+                    pane</li>
+                <li><strong>Long callsigns in On The Air</strong> are now accepted instead of being
+                    ignored</li>
+                <li><strong>Menus</strong> &mdash; sibling menus are now shown alongside each other
+                    when there is room</li>
+            </ul>
+
+            <h3><span class="badge badge-fix">Fix</span> Notable Bug Fixes</h3>
+            <ul>
+                <li>Map badges no longer vanish, and box repaints no longer leave holes in the map</li>
+                <li>Live Spots keeps the last good PSK Reporter spots through up to three failed
+                    polls in a row instead of going blank</li>
+                <li>Checking Live Spots band boxes no longer selects the age filter as well</li>
+                <li>Fractional degrees no longer display as &ldquo;-0&rdquo;</li>
+                <li>Fixed parks handling in QR-code ADIF</li>
+                <li>Fixed a pane title that overflowed its box, and hid the device info for the
+                    rotctld &ldquo;None&rdquo; setting</li>
+                <li>Fixed a GPSD parsing error that carried stale data into the next line</li>
+                <li>Timing fixes in HamClock&rsquo;s drawing and delay handling</li>
+            </ul>
+
+            <p>HamClock 4.34 also adds a Fire TV (Vega OS) version, a redesigned Android settings
+                screen, Google Play updates and Podman support for Linux Docker setups; those
+                changes don&rsquo;t affect the Mac. For the complete list of changes and bug fixes,
+                see the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.34.0" target="_blank">upstream 4.34.0
+                    release notes</a>.
+            </p>
+        </div>
+
+        <!-- v4.33 -->
+        <div class="release">
             <div class="release-header">
                 <h2>Version 4.33</h2>
                 <span class="release-date">October 2026</span>
@@ -205,12 +266,14 @@
             </div>
 
             <p>This release bundles HamClock <strong>4.33</strong>, which brings new features and
-               bug fixes from the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.33.0" target="_blank">Open HamClock 4.33.0 release</a>.
-               No changes have been made to the launcher itself; this update exists to bundle
-               the new client and its updated User Guide. As in 4.32, the bundled binaries are
-               built with HamClock&rsquo;s updater and the Reboot/Shutdown computer options
-               turned off.</p>
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.33.0" target="_blank">Open HamClock
+                    4.33.0 release</a>.
+                No changes have been made to the launcher itself; this update exists to bundle
+                the new client and its updated User Guide. As in 4.32, the bundled binaries are
+                built with HamClock&rsquo;s updater and the Reboot/Shutdown computer options
+                turned off.
+            </p>
 
             <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.33</h3>
             <ul>
@@ -227,7 +290,7 @@
                 <li><strong>Factory reset</strong> &mdash; a new item in HamClock&rsquo;s shutdown
                     menu erases all of HamClock&rsquo;s settings and downloaded data and restarts it
                     with the defaults. Unlike the launcher&rsquo;s <em>Tools &rarr; Clear HamClock
-                    Cache</em>, this also erases your settings, so you will go through Setup again</li>
+                        Cache</em>, this also erases your settings, so you will go through Setup again</li>
                 <li><strong>On The Air pane</strong> &mdash; the organization filter labels are now
                     colored to match their park colors on the map</li>
                 <li><strong>Easier to tap</strong> &mdash; the whole DE header area, up to the time
@@ -254,9 +317,11 @@
             </ul>
 
             <p>HamClock 4.33 also adds Android TV and Google TV support and a Roku viewer; those
-               changes don&rsquo;t affect the Mac. For the complete list of changes and bug fixes,
-               see the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.33.0" target="_blank">upstream 4.33.0 release notes</a>.</p>
+                changes don&rsquo;t affect the Mac. For the complete list of changes and bug fixes,
+                see the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.33.0" target="_blank">upstream 4.33.0
+                    release notes</a>.
+            </p>
         </div>
 
         <!-- v4.32 -->
@@ -268,11 +333,13 @@
             </div>
 
             <p>This release bundles HamClock <strong>4.32</strong>, which brings new features and
-               bug fixes from the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.32.0" target="_blank">Open HamClock 4.32.0 release</a>.
-               The launcher itself is unchanged, but the bundled HamClock binaries are now built
-               with options that remove features which don&rsquo;t apply on a Mac (see
-               <em>Launcher Changes</em> below).</p>
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.32.0" target="_blank">Open HamClock
+                    4.32.0 release</a>.
+                The launcher itself is unchanged, but the bundled HamClock binaries are now built
+                with options that remove features which don&rsquo;t apply on a Mac (see
+                <em>Launcher Changes</em> below).
+            </p>
 
             <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.32</h3>
             <ul>
@@ -329,8 +396,10 @@
             </ul>
 
             <p>HamClock 4.32 also adds an Android and Fire TV version; those changes don&rsquo;t
-               affect the Mac. For the complete list of changes and bug fixes, see the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.32.0" target="_blank">upstream 4.32.0 release notes</a>.</p>
+                affect the Mac. For the complete list of changes and bug fixes, see the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.32.0" target="_blank">upstream 4.32.0
+                    release notes</a>.
+            </p>
         </div>
 
         <!-- v4.31 -->
@@ -342,10 +411,12 @@
             </div>
 
             <p>This release bundles HamClock <strong>4.31</strong>, which brings new features and
-               bug fixes from the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.31.0" target="_blank">Open HamClock 4.31.0 release</a>.
-               No changes have been made to the launcher itself; this update exists to bundle
-               the new client and its updated User Guide.</p>
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.31.0" target="_blank">Open HamClock
+                    4.31.0 release</a>.
+                No changes have been made to the launcher itself; this update exists to bundle
+                the new client and its updated User Guide.
+            </p>
 
             <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.31</h3>
             <ul>
@@ -381,7 +452,9 @@
             </ul>
 
             <p>For the complete list of changes and bug fixes, see the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.31.0" target="_blank">upstream 4.31.0 release notes</a>.</p>
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.31.0" target="_blank">upstream 4.31.0
+                    release notes</a>.
+            </p>
         </div>
 
         <!-- v4.30 -->
@@ -393,10 +466,12 @@
             </div>
 
             <p>This release bundles HamClock <strong>4.30</strong>, which brings new features and
-               bug fixes from the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.30.0" target="_blank">Open HamClock 4.30.0 release</a>.
-               No changes have been made to the launcher itself; this update exists to bundle
-               the new client and its updated User Guide.</p>
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.30.0" target="_blank">Open HamClock
+                    4.30.0 release</a>.
+                No changes have been made to the launcher itself; this update exists to bundle
+                the new client and its updated User Guide.
+            </p>
 
             <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.30</h3>
             <ul>
@@ -433,7 +508,9 @@
             </ul>
 
             <p>For the complete list of changes and bug fixes, see the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.30.0" target="_blank">upstream 4.30.0 release notes</a>.</p>
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.30.0" target="_blank">upstream 4.30.0
+                    release notes</a>.
+            </p>
         </div>
 
         <!-- v4.29 -->
@@ -445,10 +522,12 @@
             </div>
 
             <p>This release bundles HamClock <strong>4.29</strong>, which brings new features and
-               bug fixes from the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.29.0" target="_blank">Open HamClock 4.29.0 release</a>.
-               The bundled User Guide has been renamed to match upstream; otherwise the launcher
-               is unchanged.</p>
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.29.0" target="_blank">Open HamClock
+                    4.29.0 release</a>.
+                The bundled User Guide has been renamed to match upstream; otherwise the launcher
+                is unchanged.
+            </p>
 
             <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.29</h3>
             <ul>
@@ -481,7 +560,9 @@
             </ul>
 
             <p>For the complete list of changes and bug fixes, see the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.29.0" target="_blank">upstream 4.29.0 release notes</a>.</p>
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.29.0" target="_blank">upstream 4.29.0
+                    release notes</a>.
+            </p>
         </div>
 
         <!-- v4.28 -->
@@ -493,10 +574,12 @@
             </div>
 
             <p>This release bundles HamClock <strong>4.28</strong>, which brings new features and
-               bug fixes from the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.28.0" target="_blank">Open HamClock 4.28.0 release</a>.
-               No changes have been made to the launcher itself; this update exists to bundle
-               the new client and its updated User Guide.</p>
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.28.0" target="_blank">Open HamClock
+                    4.28.0 release</a>.
+                No changes have been made to the launcher itself; this update exists to bundle
+                the new client and its updated User Guide.
+            </p>
 
             <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.28</h3>
             <ul>
@@ -514,7 +597,8 @@
                 <li><strong>Three-button mouse support</strong> &mdash; the middle and right buttons
                     are now both usable</li>
                 <li><strong>Updated User Guide</strong> covering all 4.28 features &mdash; the new
-                    <code>HamClockKey.pdf</code> is bundled with this release</li>
+                    <code>HamClockKey.pdf</code> is bundled with this release
+                </li>
             </ul>
 
             <h3><span class="badge badge-fix">Fix</span> Notable Bug Fixes</h3>
@@ -529,57 +613,63 @@
             </ul>
 
             <p>For the complete list of changes and bug fixes, see the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.28.0" target="_blank">upstream 4.28.0 release notes</a>.</p>
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.28.0" target="_blank">upstream 4.28.0
+                    release notes</a>.
+            </p>
         </div>
 
         <!-- v4.27 -->
-<div class="release">
-    <div class="release-header">
-        <h2>Version 4.27</h2>
-        <span class="release-date">July 2026</span>
-        <span class="badge badge-hamclock">HamClock 4.27</span>
-    </div>
+        <div class="release">
+            <div class="release-header">
+                <h2>Version 4.27</h2>
+                <span class="release-date">July 2026</span>
+                <span class="badge badge-hamclock">HamClock 4.27</span>
+            </div>
 
-    <p>This release bundles HamClock <strong>4.27</strong>, which brings new features and
-       bug fixes from the
-       <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.27.0" target="_blank">Open HamClock 4.27.0 release</a>.
-       The version number of the HamClock Launcher now mirrors the client version numbers.</p>
+            <p>This release bundles HamClock <strong>4.27</strong>, which brings new features and
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.27.0" target="_blank">Open HamClock
+                    4.27.0 release</a>.
+                The version number of the HamClock Launcher now mirrors the client version numbers.
+            </p>
 
-    <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.27</h3>
-    <ul>
-        <li><strong>Active Nets pane</strong> &mdash; see nets currently on the air via NetLogger,
-            with hover details, an info box, and a one-click web search for any net</li>
-        <li><strong>Space Launches pane</strong> &mdash; a new pane listing upcoming launches,
-            including launch complex locations on the map and links to Wikipedia</li>
-        <li><strong>Satellite sky view</strong> &mdash; a star-field sky view for tracking passes</li>
-        <li><strong>Satellite frequencies with live Doppler</strong> &mdash; uplink/downlink
-            frequencies and modes shown with active Doppler correction</li>
-        <li><strong>HF and VHF band conditions from HamQSL</strong> &mdash; an additional source
-            for at-a-glance propagation</li>
-        <li><strong>Tropical weather refinements</strong> &mdash; storm data refreshed every
-            10 minutes, more legible track arrows, map hover details, and a direct link to
-            open the NHC page for a storm</li>
-        <li><strong>Message of the Day in a native display box</strong>, with the ability to
-            launch any link it contains</li>
-    </ul>
+            <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.27</h3>
+            <ul>
+                <li><strong>Active Nets pane</strong> &mdash; see nets currently on the air via NetLogger,
+                    with hover details, an info box, and a one-click web search for any net</li>
+                <li><strong>Space Launches pane</strong> &mdash; a new pane listing upcoming launches,
+                    including launch complex locations on the map and links to Wikipedia</li>
+                <li><strong>Satellite sky view</strong> &mdash; a star-field sky view for tracking passes</li>
+                <li><strong>Satellite frequencies with live Doppler</strong> &mdash; uplink/downlink
+                    frequencies and modes shown with active Doppler correction</li>
+                <li><strong>HF and VHF band conditions from HamQSL</strong> &mdash; an additional source
+                    for at-a-glance propagation</li>
+                <li><strong>Tropical weather refinements</strong> &mdash; storm data refreshed every
+                    10 minutes, more legible track arrows, map hover details, and a direct link to
+                    open the NHC page for a storm</li>
+                <li><strong>Message of the Day in a native display box</strong>, with the ability to
+                    launch any link it contains</li>
+            </ul>
 
-    <h3><span class="badge badge-fix">Fix</span> Notable Bug Fixes</h3>
-    <ul>
-        <li>Tropical storm graphics now scale correctly when zooming the map</li>
-        <li>Rounding and displayed digits corrected in numeric readouts</li>
-        <li>Fixed the disappearing map icon issue</li>
-        <li>Fixed overlapping entries in the satellite list</li>
-        <li>PSKReporter fetches now use jitter and exponential backoff, recovering more
-            gracefully when the service is busy</li>
-        <li>Left-clicks are no longer misclassified; on-screen hints work again</li>
-        <li>VOACAP requests now time out after 15 seconds instead of hanging</li>
-    </ul>
+            <h3><span class="badge badge-fix">Fix</span> Notable Bug Fixes</h3>
+            <ul>
+                <li>Tropical storm graphics now scale correctly when zooming the map</li>
+                <li>Rounding and displayed digits corrected in numeric readouts</li>
+                <li>Fixed the disappearing map icon issue</li>
+                <li>Fixed overlapping entries in the satellite list</li>
+                <li>PSKReporter fetches now use jitter and exponential backoff, recovering more
+                    gracefully when the service is busy</li>
+                <li>Left-clicks are no longer misclassified; on-screen hints work again</li>
+                <li>VOACAP requests now time out after 15 seconds instead of hanging</li>
+            </ul>
 
-    <p>For the complete list of changes and bug fixes, see the
-       <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.27.0" target="_blank">upstream 4.27.0 release notes</a>.</p>
-</div>
+            <p>For the complete list of changes and bug fixes, see the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.27.0" target="_blank">upstream 4.27.0
+                    release notes</a>.
+            </p>
+        </div>
 
-    <!-- v4.26 -->
+        <!-- v4.26 -->
         <div class="release">
             <div class="release-header">
                 <h2>Version 4.26</h2>
@@ -588,19 +678,24 @@
             </div>
 
             <p>This release bundles HamClock <strong>4.26</strong>, which brings new features and
-               bug fixes from the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.26.0" target="_blank">Open HamClock 4.26.0 release</a>.
-               The version number of the HamClock Launcher now mirrors the client version numbers.</p>
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.26.0" target="_blank">Open HamClock
+                    4.26.0 release</a>.
+                The version number of the HamClock Launcher now mirrors the client version numbers.
+            </p>
 
             <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.26</h3>
             <ul>
                 <li><strong>New Maidenhead+ and Message of the Day (MOTD) </strong> </li>
-                <li><strong>Larger storm circles, support for pan/zoom when clicking on storm, larger text and fix scrolling in Tropical Wx Pane </strong> </li>
+                <li><strong>Larger storm circles, support for pan/zoom when clicking on storm, larger text and fix
+                        scrolling in Tropical Wx Pane </strong> </li>
                 <li><strong>Tropical Wx UX Improvements </strong> </li>
             </ul>
 
             <p>For the complete list of changes and bug fixes, see the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.26.0" target="_blank">upstream 4.26.0 release notes</a>.</p>
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.26.0" target="_blank">upstream 4.26.0
+                    release notes</a>.
+            </p>
         </div>
 
         <!-- v1.5 -->
@@ -612,10 +707,12 @@
             </div>
 
             <p>This release bundles HamClock <strong>4.25</strong>, which brings new features and
-               bug fixes from the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.25.0" target="_blank">Open HamClock 4.25.0 release</a>.
-               No changes have been made to the launcher itself; this update exists to bundle
-               the new client.</p>
+                bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.25.0" target="_blank">Open HamClock
+                    4.25.0 release</a>.
+                No changes have been made to the launcher itself; this update exists to bundle
+                the new client.
+            </p>
 
             <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.25</h3>
             <ul>
@@ -638,7 +735,9 @@
             </ul>
 
             <p>For the complete list of changes and bug fixes, see the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.25.0" target="_blank">upstream 4.25.0 release notes</a>.</p>
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.25.0" target="_blank">upstream 4.25.0
+                    release notes</a>.
+            </p>
         </div>
 
         <div class="release">
@@ -649,10 +748,12 @@
             </div>
 
             <p>This release bundles HamClock <strong>4.24</strong>, which brings significant new
-               features and bug fixes from the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.24.0" target="_blank">Open HamClock 4.24.0 release</a>.
-               No changes have been made to the launcher itself; this update exists to bundle
-               the new client and its updated User Guide.</p>
+                features and bug fixes from the
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.24.0" target="_blank">Open HamClock
+                    4.24.0 release</a>.
+                No changes have been made to the launcher itself; this update exists to bundle
+                the new client and its updated User Guide.
+            </p>
 
             <h3><span class="badge badge-new">New</span> Highlights from HamClock 4.24</h3>
             <ul>
@@ -665,11 +766,14 @@
                 <li><strong>Environment variable overrides for first-run defaults</strong>, useful
                     for scripted setups and power users</li>
                 <li><strong>Updated User Guide</strong> covering all 4.24 features &mdash; the new
-                    <code>HamClockKey.pdf</code> is bundled with this release</li>
+                    <code>HamClockKey.pdf</code> is bundled with this release
+                </li>
             </ul>
 
             <p>For the complete list of changes and bug fixes, see the
-               <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.24.0" target="_blank">upstream 4.24.0 release notes</a>.</p>
+                <a href="https://github.com/openhamclock/hamclock/releases/tag/v4.24.0" target="_blank">upstream 4.24.0
+                    release notes</a>.
+            </p>
         </div>
 
         <!-- v1.3 -->
@@ -681,21 +785,23 @@
             </div>
 
             <p>This release removes the ClearSkyInstitute legacy server option, which is no longer
-               the default in the Open HamClock ecosystem. It is replaced with three explicit backend
-               choices: <strong>Open HamClock Backend</strong> (the new default), <strong>hamclock.com</strong>,
-               and a <strong>Custom</strong> option for any other OpenHamClock-compatible server.</p>
+                the default in the Open HamClock ecosystem. It is replaced with three explicit backend
+                choices: <strong>Open HamClock Backend</strong> (the new default), <strong>hamclock.com</strong>,
+                and a <strong>Custom</strong> option for any other OpenHamClock-compatible server.</p>
 
             <h3><span class="badge badge-new">New</span> Features</h3>
             <ul>
                 <li><strong>Three-way backend selection</strong> &mdash; choose between
                     <code>Open HamClock Backend</code> (<code>ohb.hamclock.app:80</code>),
                     <code>hamclock.com</code> (<code>hamclock.com:80</code>), or a
-                    <code>Custom Open HamClock Backend</code> with a user-supplied <code>host:port</code></li>
+                    <code>Custom Open HamClock Backend</code> with a user-supplied <code>host:port</code>
+                </li>
                 <li><strong>Automatic migration of server preferences</strong> on first launch of 1.3:
                     users on the legacy ClearSkyInstitute server are moved to Open HamClock Backend;
                     saved custom hosts matching a preset (<code>ohb.hamclock.app:80</code> or
                     <code>hamclock.com:80</code>) are mapped to the corresponding radio button;
-                    all other saved hosts remain under the Custom option with their value preserved</li>
+                    all other saved hosts remain under the Custom option with their value preserved
+                </li>
                 <li><strong>Bundled User Guide</strong> &mdash; <code>HamClockKey.pdf</code> now ships inside
                     the app and opens in your default PDF viewer (typically Preview), removing the
                     dependency on an external website for the user guide</li>
@@ -705,9 +811,11 @@
             <ul>
                 <li>The HamClock website link and attribution in the About dialog have been updated
                     to reflect the Open HamClock project at
-                    <a href="https://github.com/openhamclock/hamclock" target="_blank">github.com/openhamclock/hamclock</a>,
+                    <a href="https://github.com/openhamclock/hamclock"
+                        target="_blank">github.com/openhamclock/hamclock</a>,
                     crediting both Elwood Charles Downey (SK, 2020&ndash;2025) as the original developer
-                    and Dave Koberstein as the current maintainer</li>
+                    and Dave Koberstein as the current maintainer
+                </li>
             </ul>
         </div>
 
@@ -720,28 +828,36 @@
             </div>
 
             <p>This release adds backend server selection to support the amateur radio community
-               following the passing of Elwood Downey (WB0OEW, SK), the original creator of HamClock.
-               By default the legacy ClearSkyInstitute server is still used, but other HamClock backends can used,
-                such as the <a href="https://github.com/BrianWilkinsFL/open-hamclock-backend" target="_blank">OpenHamClock-Backend</a> community project and other hamclock servers.
+                following the passing of Elwood Downey (WB0OEW, SK), the original creator of HamClock.
+                By default the legacy ClearSkyInstitute server is still used, but other HamClock backends can used,
+                such as the <a href="https://github.com/BrianWilkinsFL/open-hamclock-backend"
+                    target="_blank">OpenHamClock-Backend</a> community project and other hamclock servers.
                 This ensures that the HamClock continues to function for the amateur radio community.</p>
 
             <h3><span class="badge badge-new">New</span> Features</h3>
             <ul>
-                <li><strong>Backend server selection</strong> &mdash; Choose between the ClearSkyInstitute legacy server (default) or any OpenHamClock-compatible server by entering a <code>hostname:port</code> address</li>
-                <li><strong>Persistent server settings</strong> &mdash; Your server choice and host:port are remembered between sessions using macOS preferences</li>
-                <li><strong>Adds a new Tools menu with a Clear HamClock cache command.</strong>  This will clear the downloaded files in HamClock's cache while preserving the user
-                settings.  It may be useful when switching servers to clear HamClock's cache. </strong></li>
+                <li><strong>Backend server selection</strong> &mdash; Choose between the ClearSkyInstitute legacy server
+                    (default) or any OpenHamClock-compatible server by entering a <code>hostname:port</code> address
+                </li>
+                <li><strong>Persistent server settings</strong> &mdash; Your server choice and host:port are remembered
+                    between sessions using macOS preferences</li>
+                <li><strong>Adds a new Tools menu with a Clear HamClock cache command.</strong> This will clear the
+                    downloaded files in HamClock's cache while preserving the user
+                    settings. It may be useful when switching servers to clear HamClock's cache. </strong></li>
                 <li><strong>Release Notes</strong> menu item added under Help</li>
             </ul>
 
             <h3><span class="badge badge-fix">Fix</span> Bug Fixes</h3>
             <ul>
-                <li>Patched HamClock client to ensure satellite TLE data is retrieved from the selected backend server on startup, resolving issues with stale TLE data from the legacy server</li>
+                <li>Patched HamClock client to ensure satellite TLE data is retrieved from the selected backend server
+                    on startup, resolving issues with stale TLE data from the legacy server</li>
             </ul>
 
             <h3>Notes</h3>
             <ul>
-                <li>The HamClock autoupdate feature is not compatible with the launcher. Each new HamClock version requires a new DMG release. An autoupdate mechanism for the launcher itself is planned for a future release.</li>
+                <li>The HamClock autoupdate feature is not compatible with the launcher. Each new HamClock version
+                    requires a new DMG release. An autoupdate mechanism for the launcher itself is planned for a future
+                    release.</li>
             </ul>
         </div>
 
@@ -785,9 +901,11 @@
     </div>
 
     <footer>
-        <p><a href="index.html">HamClock Launcher</a> &mdash; Built using <a href="https://www.wxpython.org/" target="_blank">wxPython</a></p>
+        <p><a href="index.html">HamClock Launcher</a> &mdash; Built using <a href="https://www.wxpython.org/"
+                target="_blank">wxPython</a></p>
 
     </footer>
 
 </body>
+
 </html>

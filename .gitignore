@@ -1,2 +1,58 @@
-dist
-build
+# ---- macOS ----
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Virtual environments (incl. the Intel-only wxPython venv) ----
+venv*/
+.venv*/
+env/
+.env/
+
+# ---- py2app build output ----
+build/
+dist/
+
+# ---- Bundled HamClock binaries (built per release, not committed) ----
+hamclock_bin/*
+hamclock_bin*/*
+
+# ---- Release artifacts (uploaded to GitHub Releases, not committed) ----
+*.dmg
+*.sparseimage
+*.zip
+
+# ---- Signing / notarization secrets: never commit ----
+*.p12
+*.p8
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.keychain
+*.keychain-db
+.env
+.env.*
+!.env.example
+
+# ---- Editors / IDEs ----
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---- Logs / scratch ----
+*.log

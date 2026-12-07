@@ -2,7 +2,7 @@
 
 A wxPython-based GUI launcher for [HamClock](https://github.com/openhamclock/hamclock) on macOS, providing an easy-to-use interface for running and monitoring the HamClock web applications. It is distributed as a self-contained, signed and notarized .app with the HamClock binaries included, so no other software needs to be installed to use HamClock.
 
-**Current release: 4.33** (bundles HamClock 4.33). Launcher version numbers match the bundled HamClock version.
+**Current release: 4.34** (bundles HamClock 4.34). Launcher version numbers match the bundled HamClock version.
 
 Website and downloads: [machamclocklauncher.org](https://machamclocklauncher.org)
 
